@@ -716,7 +716,7 @@ respaldos: path carpeta respaldos</note>
       <bordercolorred>100</bordercolorred>
       <bordercolorgreen>100</bordercolorgreen>
       <bordercolorblue>100</bordercolorblue>
-      <xloc>112</xloc>
+      <xloc>128</xloc>
       <yloc>32</yloc>
       <width>548</width>
       <height>-1</height>
