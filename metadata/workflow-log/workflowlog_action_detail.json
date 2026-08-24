@@ -1,0 +1,12 @@
+{
+  "virtualPath": "",
+  "loggingParentsOnly": false,
+  "name": "workflowlog_action_detail",
+  "workflowToLog": [],
+  "intervalInSeconds": "30",
+  "executingPeriodically": false,
+  "pipelineFilename": "${PROJECT_HOME}/pipelines/workflow_logging_action_detail.hpl",
+  "executingAtEnd": true,
+  "enabled": true,
+  "executingAtStart": true
+}

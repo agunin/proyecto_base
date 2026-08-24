@@ -1,0 +1,726 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workflow>
+  <name>sincronizacion_archivos_v2</name>
+  <name_sync_with_filename>Y</name_sync_with_filename>
+  <description/>
+  <extended_description/>
+  <created_user>-</created_user>
+  <modified_user>-</modified_user>
+  <created_date>2026/07/15 11:54:14.348</created_date>
+  <modified_date>2026/07/15 11:54:14.348</modified_date>
+  <workflow_version/>
+  <parameters>
+    <parameter>
+      <name>archivo</name>
+      <description/>
+      <default_value/>
+    </parameter>
+    <parameter>
+      <name>respaldos</name>
+      <description/>
+      <default_value/>
+    </parameter>
+    <parameter>
+      <name>destino</name>
+      <description/>
+      <default_value/>
+    </parameter>
+    <parameter>
+      <name>origen</name>
+      <description/>
+      <default_value/>
+    </parameter>
+  </parameters>
+  <actions>
+    <action>
+      <repeat>N</repeat>
+      <schedulerType>0</schedulerType>
+      <intervalSeconds>0</intervalSeconds>
+      <intervalMinutes>60</intervalMinutes>
+      <DayOfMonth>1</DayOfMonth>
+      <weekDay>1</weekDay>
+      <minutes>0</minutes>
+      <hour>12</hour>
+      <doNotWaitOnFirstExecution>N</doNotWaitOnFirstExecution>
+      <name>Start</name>
+      <description/>
+      <type>SPECIAL</type>
+      <attributes/>
+      <xloc>128</xloc>
+      <yloc>128</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <filename1>${origen}/${archivo}</filename1>
+      <filename2>${destino}/${archivo}</filename2>
+      <add_filename_result>N</add_filename_result>
+      <name>Comparar ${origen}/${archivo} &lt;-> ${destino}/${archivo}</name>
+      <description/>
+      <type>FILE_COMPARE</type>
+      <attributes/>
+      <xloc>288</xloc>
+      <yloc>320</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <filename>${origen}/${archivo}</filename>
+      <name>File exists ${origen}/${archivo}</name>
+      <description/>
+      <type>FILE_EXISTS</type>
+      <attributes/>
+      <xloc>288</xloc>
+      <yloc>128</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <filename>${destino}/${archivo}</filename>
+      <name>File exists ${destino}/${archivo}</name>
+      <description/>
+      <type>FILE_EXISTS</type>
+      <attributes/>
+      <xloc>288</xloc>
+      <yloc>224</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <replacevars>Y</replacevars>
+      <fields>
+        <field>
+          <variable_name>estado</variable_name>
+          <variable_value>NO_ORIGEN</variable_value>
+          <variable_type>PARENT_WORKFLOW</variable_type>
+        </field>
+      </fields>
+      <filename/>
+      <file_variable_type>PARENT_WORKFLOW</file_variable_type>
+      <name>estado = NO_ORIGEN</name>
+      <description/>
+      <type>SET_VARIABLES</type>
+      <attributes/>
+      <xloc>528</xloc>
+      <yloc>128</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <replacevars>Y</replacevars>
+      <fields>
+        <field>
+          <variable_name>estado</variable_name>
+          <variable_value>SKIP</variable_value>
+          <variable_type>PARENT_WORKFLOW</variable_type>
+        </field>
+      </fields>
+      <filename/>
+      <file_variable_type>PARENT_WORKFLOW</file_variable_type>
+      <name>estado = SKIP</name>
+      <description/>
+      <type>SET_VARIABLES</type>
+      <attributes/>
+      <xloc>528</xloc>
+      <yloc>320</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <replacevars>Y</replacevars>
+      <fields>
+        <field>
+          <variable_name>estado</variable_name>
+          <variable_value>COPY_DIRECTO</variable_value>
+          <variable_type>PARENT_WORKFLOW</variable_type>
+        </field>
+      </fields>
+      <filename/>
+      <file_variable_type>PARENT_WORKFLOW</file_variable_type>
+      <name>estado = COPY_DIRECTO</name>
+      <description/>
+      <type>SET_VARIABLES</type>
+      <attributes/>
+      <xloc>528</xloc>
+      <yloc>224</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <replacevars>Y</replacevars>
+      <fields>
+        <field>
+          <variable_name>estado</variable_name>
+          <variable_value>BACKUP_COPY</variable_value>
+          <variable_type>PARENT_WORKFLOW</variable_type>
+        </field>
+      </fields>
+      <filename/>
+      <file_variable_type>PARENT_WORKFLOW</file_variable_type>
+      <name>estado = BACKUP_COPY</name>
+      <description/>
+      <type>SET_VARIABLES</type>
+      <attributes/>
+      <xloc>288</xloc>
+      <yloc>448</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <valuetype>variable</valuetype>
+      <fieldtype>string</fieldtype>
+      <fieldname/>
+      <variablename>${estado}</variablename>
+      <mask/>
+      <comparevalue>COPY_DIRECTO</comparevalue>
+      <minvalue/>
+      <maxvalue/>
+      <successcondition>equal</successcondition>
+      <successwhenvarset>N</successwhenvarset>
+      <successbooleancondition>false</successbooleancondition>
+      <successnumbercondition>equal</successnumbercondition>
+      <name>Simple evaluation estado = COPY_DIRECTO</name>
+      <description/>
+      <type>SIMPLE_EVAL</type>
+      <attributes/>
+      <xloc>880</xloc>
+      <yloc>480</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <copy_empty_folders>Y</copy_empty_folders>
+      <arg_from_previous>N</arg_from_previous>
+      <overwrite_files>Y</overwrite_files>
+      <include_subfolders>N</include_subfolders>
+      <remove_source_files>N</remove_source_files>
+      <add_result_filesname>N</add_result_filesname>
+      <destination_is_a_file>N</destination_is_a_file>
+      <create_destination_folder>N</create_destination_folder>
+      <fields>
+        <field>
+          <source_filefolder>${origen}/${archivo}</source_filefolder>
+          <destination_filefolder>${destino}</destination_filefolder>
+          <wildcard/>
+        </field>
+      </fields>
+      <name>Copiar  ${origen}/${archivo}  -> ${destino}</name>
+      <description/>
+      <type>COPY_FILES</type>
+      <attributes/>
+      <xloc>1408</xloc>
+      <yloc>480</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <valuetype>variable</valuetype>
+      <fieldtype>string</fieldtype>
+      <fieldname>${estado}</fieldname>
+      <variablename>${estado}</variablename>
+      <mask/>
+      <comparevalue>BACKUP_COPY</comparevalue>
+      <minvalue/>
+      <maxvalue/>
+      <successcondition>equal</successcondition>
+      <successwhenvarset>N</successwhenvarset>
+      <successbooleancondition>false</successbooleancondition>
+      <successnumbercondition>equal</successnumbercondition>
+      <name>Simple evaluation estado = BACKUP_COPY</name>
+      <description/>
+      <type>SIMPLE_EVAL</type>
+      <attributes/>
+      <xloc>880</xloc>
+      <yloc>592</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <move_empty_folders>N</move_empty_folders>
+      <arg_from_previous>N</arg_from_previous>
+      <include_subfolders>N</include_subfolders>
+      <add_result_filesname>N</add_result_filesname>
+      <destination_is_a_file>N</destination_is_a_file>
+      <create_destination_folder>N</create_destination_folder>
+      <fields>
+        <field>
+          <source_filefolder>${destino}/${archivo}</source_filefolder>
+          <destination_filefolder>${respaldos}</destination_filefolder>
+          <wildcard/>
+        </field>
+      </fields>
+      <nr_errors_less_than>10</nr_errors_less_than>
+      <success_condition>success_if_no_errors</success_condition>
+      <add_date>Y</add_date>
+      <add_time>Y</add_time>
+      <SpecifyFormat>N</SpecifyFormat>
+      <date_time_format/>
+      <AddDateBeforeExtension>Y</AddDateBeforeExtension>
+      <DoNotKeepFolderStructure>N</DoNotKeepFolderStructure>
+      <iffileexists>overwrite_file</iffileexists>
+      <destinationFolder/>
+      <ifmovedfileexists>do_nothing</ifmovedfileexists>
+      <moved_date_time_format/>
+      <AddMovedDateBeforeExtension>N</AddMovedDateBeforeExtension>
+      <add_moved_date>N</add_moved_date>
+      <add_moved_time>N</add_moved_time>
+      <SpecifyMoveFormat>N</SpecifyMoveFormat>
+      <create_move_to_folder>N</create_move_to_folder>
+      <simulate>N</simulate>
+      <name>Respaldar -> ${destino}/${archivo} en ${respaldos}</name>
+      <description/>
+      <type>MOVE_FILES</type>
+      <attributes/>
+      <xloc>1408</xloc>
+      <yloc>592</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <valuetype>variable</valuetype>
+      <fieldtype>string</fieldtype>
+      <fieldname>${estado}</fieldname>
+      <variablename>${estado}</variablename>
+      <mask/>
+      <comparevalue>SKIP</comparevalue>
+      <minvalue/>
+      <maxvalue/>
+      <successcondition>equal</successcondition>
+      <successwhenvarset>N</successwhenvarset>
+      <successbooleancondition>false</successbooleancondition>
+      <successnumbercondition>equal</successnumbercondition>
+      <name>Simple evaluation estado = SKIP</name>
+      <description/>
+      <type>SIMPLE_EVAL</type>
+      <attributes/>
+      <xloc>880</xloc>
+      <yloc>368</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <name>Success</name>
+      <description/>
+      <type>SUCCESS</type>
+      <attributes/>
+      <xloc>1312</xloc>
+      <yloc>320</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <valuetype>variable</valuetype>
+      <fieldtype>string</fieldtype>
+      <fieldname>${estado}</fieldname>
+      <variablename>${estado}</variablename>
+      <mask/>
+      <comparevalue>NO_ORIGEN</comparevalue>
+      <minvalue/>
+      <maxvalue/>
+      <successcondition>equal</successcondition>
+      <successwhenvarset>N</successwhenvarset>
+      <successbooleancondition>false</successbooleancondition>
+      <successnumbercondition>equal</successnumbercondition>
+      <name>Simple evaluation estado =NO_ORIGEN</name>
+      <description/>
+      <type>SIMPLE_EVAL</type>
+      <attributes/>
+      <xloc>880</xloc>
+      <yloc>272</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <loglevel>Basic</loglevel>
+      <logsubject>No se hace nada</logsubject>
+      <logmessage>No existe ${archivo} en ${origen}</logmessage>
+      <name>No existe ${archivo} en ${origen}</name>
+      <description/>
+      <type>WRITE_TO_LOG</type>
+      <attributes/>
+      <xloc>1120</xloc>
+      <yloc>272</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <loglevel>Basic</loglevel>
+      <logsubject/>
+      <logmessage/>
+      <name>Falló respaldo de ${archivo}</name>
+      <description/>
+      <type>WRITE_TO_LOG</type>
+      <attributes/>
+      <xloc>1600</xloc>
+      <yloc>736</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <message/>
+      <always_log_rows>N</always_log_rows>
+      <name>Abort job</name>
+      <description/>
+      <type>ABORT</type>
+      <attributes/>
+      <xloc>1600</xloc>
+      <yloc>528</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <loglevel>Basic</loglevel>
+      <logsubject/>
+      <logmessage/>
+      <name>Falló copia de ${archivo} a ${destino}</name>
+      <description/>
+      <type>WRITE_TO_LOG</type>
+      <attributes/>
+      <xloc>1600</xloc>
+      <yloc>320</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <loglevel>Basic</loglevel>
+      <logsubject>No se hace nada</logsubject>
+      <logmessage>Archivo ${archivo} sin cambios</logmessage>
+      <name>Archivo ${archivo} sin cambios</name>
+      <description/>
+      <type>WRITE_TO_LOG</type>
+      <attributes/>
+      <xloc>1120</xloc>
+      <yloc>368</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <loglevel>Basic</loglevel>
+      <logsubject>Antes de Copiar</logsubject>
+      <logmessage>Copiando ${archivo} desde ${origen} a ${destino}</logmessage>
+      <name>Copiando ${archivo} desde ${origen} a ${destino}</name>
+      <description/>
+      <type>WRITE_TO_LOG</type>
+      <attributes/>
+      <xloc>1136</xloc>
+      <yloc>496</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <loglevel>Basic</loglevel>
+      <logsubject>Antes de Respaldar</logsubject>
+      <logmessage>Respaldando ${archivo} en ${respaldos}</logmessage>
+      <name>Respaldando ${archivo} en ${respaldos}</name>
+      <description/>
+      <type>WRITE_TO_LOG</type>
+      <attributes/>
+      <xloc>1136</xloc>
+      <yloc>592</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <loglevel>Basic</loglevel>
+      <logsubject>Termino de evaluar Logica</logsubject>
+      <logmessage>estado=[${estado}]
+origen=${origen}
+destino=${destino}
+respaldos=${respaldos}
+archivo=${archivo}</logmessage>
+      <name>estado=${estado} archivo=${archivo}</name>
+      <description/>
+      <type>WRITE_TO_LOG</type>
+      <attributes/>
+      <xloc>672</xloc>
+      <yloc>336</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <replacevars>Y</replacevars>
+      <fields>
+        <field>
+          <variable_name>estado</variable_name>
+          <variable_value>ERROR_COPIA</variable_value>
+          <variable_type>PARENT_WORKFLOW</variable_type>
+        </field>
+      </fields>
+      <filename/>
+      <file_variable_type>PARENT_WORKFLOW</file_variable_type>
+      <name>estado = ERROR_COPIA</name>
+      <description/>
+      <type>SET_VARIABLES</type>
+      <attributes/>
+      <xloc>1408</xloc>
+      <yloc>320</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <replacevars>Y</replacevars>
+      <fields>
+        <field>
+          <variable_name>estado</variable_name>
+          <variable_value>ERROR_RESPALDO</variable_value>
+          <variable_type>PARENT_WORKFLOW</variable_type>
+        </field>
+      </fields>
+      <filename/>
+      <file_variable_type>PARENT_WORKFLOW</file_variable_type>
+      <name>estado = ERROR_RESPALDO</name>
+      <description/>
+      <type>SET_VARIABLES</type>
+      <attributes/>
+      <xloc>1408</xloc>
+      <yloc>736</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+  </actions>
+  <hops>
+    <hop>
+      <from>Start</from>
+      <to>File exists ${origen}/${archivo}</to>
+      <evaluation>Y</evaluation>
+      <unconditional>Y</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>File exists ${origen}/${archivo}</from>
+      <to>File exists ${destino}/${archivo}</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>File exists ${destino}/${archivo}</from>
+      <to>Comparar ${origen}/${archivo} &lt;-> ${destino}/${archivo}</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>File exists ${destino}/${archivo}</from>
+      <to>estado = COPY_DIRECTO</to>
+      <evaluation>N</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>File exists ${origen}/${archivo}</from>
+      <to>estado = NO_ORIGEN</to>
+      <evaluation>N</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Comparar ${origen}/${archivo} &lt;-> ${destino}/${archivo}</from>
+      <to>estado = SKIP</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Comparar ${origen}/${archivo} &lt;-> ${destino}/${archivo}</from>
+      <to>estado = BACKUP_COPY</to>
+      <evaluation>N</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Simple evaluation estado =NO_ORIGEN</from>
+      <to>No existe ${archivo} en ${origen}</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>No existe ${archivo} en ${origen}</from>
+      <to>Success</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Copiar  ${origen}/${archivo}  -> ${destino}</from>
+      <to>Success</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Falló respaldo de ${archivo}</from>
+      <to>Abort job</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Falló copia de ${archivo} a ${destino}</from>
+      <to>Abort job</to>
+      <evaluation>N</evaluation>
+      <unconditional>Y</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Simple evaluation estado = SKIP</from>
+      <to>Archivo ${archivo} sin cambios</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Archivo ${archivo} sin cambios</from>
+      <to>Success</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Simple evaluation estado = COPY_DIRECTO</from>
+      <to>Copiando ${archivo} desde ${origen} a ${destino}</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Copiando ${archivo} desde ${origen} a ${destino}</from>
+      <to>Copiar  ${origen}/${archivo}  -> ${destino}</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Simple evaluation estado = BACKUP_COPY</from>
+      <to>Respaldando ${archivo} en ${respaldos}</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Respaldando ${archivo} en ${respaldos}</from>
+      <to>Respaldar -> ${destino}/${archivo} en ${respaldos}</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>estado = SKIP</from>
+      <to>estado=${estado} archivo=${archivo}</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>estado = NO_ORIGEN</from>
+      <to>estado=${estado} archivo=${archivo}</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>estado = COPY_DIRECTO</from>
+      <to>estado=${estado} archivo=${archivo}</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>estado = BACKUP_COPY</from>
+      <to>estado=${estado} archivo=${archivo}</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>estado=${estado} archivo=${archivo}</from>
+      <to>Simple evaluation estado =NO_ORIGEN</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Respaldar -> ${destino}/${archivo} en ${respaldos}</from>
+      <to>Copiando ${archivo} desde ${origen} a ${destino}</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Simple evaluation estado =NO_ORIGEN</from>
+      <to>Simple evaluation estado = SKIP</to>
+      <evaluation>N</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Simple evaluation estado = SKIP</from>
+      <to>Simple evaluation estado = COPY_DIRECTO</to>
+      <evaluation>N</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Simple evaluation estado = COPY_DIRECTO</from>
+      <to>Simple evaluation estado = BACKUP_COPY</to>
+      <evaluation>N</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Copiar  ${origen}/${archivo}  -> ${destino}</from>
+      <to>estado = ERROR_COPIA</to>
+      <evaluation>N</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>estado = ERROR_COPIA</from>
+      <to>Falló copia de ${archivo} a ${destino}</to>
+      <evaluation>N</evaluation>
+      <unconditional>Y</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Respaldar -> ${destino}/${archivo} en ${respaldos}</from>
+      <to>estado = ERROR_RESPALDO</to>
+      <evaluation>N</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>estado = ERROR_RESPALDO</from>
+      <to>Falló respaldo de ${archivo}</to>
+      <evaluation>Y</evaluation>
+      <unconditional>Y</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+  </hops>
+  <notepads>
+    <notepad>
+      <note>archivo : archivo a mover
+origen   : carpeta origen del archivo
+destino : carpeta destino del archivo
+respaldos: path carpeta respaldos</note>
+      <fontname>Segoe UI</fontname>
+      <fontsize>9</fontsize>
+      <fontbold>N</fontbold>
+      <fontitalic>N</fontitalic>
+      <fontcolorred>0</fontcolorred>
+      <fontcolorgreen>0</fontcolorgreen>
+      <fontcolorblue>0</fontcolorblue>
+      <backgroundcolorred>255</backgroundcolorred>
+      <backgroundcolorgreen>205</backgroundcolorgreen>
+      <backgroundcolorblue>112</backgroundcolorblue>
+      <bordercolorred>100</bordercolorred>
+      <bordercolorgreen>100</bordercolorgreen>
+      <bordercolorblue>100</bordercolorblue>
+      <xloc>112</xloc>
+      <yloc>32</yloc>
+      <width>548</width>
+      <height>-1</height>
+    </notepad>
+  </notepads>
+  <attributes/>
+</workflow>

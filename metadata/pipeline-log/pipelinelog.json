@@ -1,0 +1,12 @@
+{
+  "virtualPath": "",
+  "pipelinesToLog": [],
+  "loggingParentsOnly": false,
+  "name": "pipelinelog",
+  "intervalInSeconds": "30",
+  "executingPeriodically": false,
+  "pipelineFilename": "${PROJECT_HOME}/pipelines/pipeline_logging.hpl",
+  "executingAtEnd": true,
+  "enabled": true,
+  "executingAtStart": true
+}
