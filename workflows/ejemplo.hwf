@@ -5,7 +5,7 @@
   <created_user>-</created_user>
   <modified_user>-</modified_user>
   <created_date>2026/11/01 12:26:50.442</created_date>
-  <modified_date>2026/12/05 12:09:00.707</modified_date>
+  <modified_date>2026/12/05 13:13:30.873</modified_date>
   <created_hop_version/>
   <modified_hop_version>2.20.0</modified_hop_version>
   <parameters/>
@@ -41,7 +41,7 @@
       <description/>
       <type>CHECK_DB_CONNECTIONS</type>
       <attributes/>
-      <xloc>624</xloc>
+      <xloc>1120</xloc>
       <yloc>48</yloc>
       <parallel>N</parallel>
       <attributes_hac/>
