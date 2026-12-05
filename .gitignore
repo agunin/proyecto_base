@@ -25,3 +25,7 @@ migracion
 environments/environment-desa.json
 environments/environment-test.json
 environments/environment-prod.json
+
+# macOS
+.DS_Store
+**/.DS_Store

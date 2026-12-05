@@ -28,7 +28,7 @@
       "sshTunnelPassphrase": "Encrypted ",
       "sshTunnelPassword": "Encrypted ",
       "sshTunnelPrivateKeyFile": "",
-      "username": "${crm_db_USER}"
+      "username": "${crm_db_USER2}"
     }
   },
   "name": "crm_db"

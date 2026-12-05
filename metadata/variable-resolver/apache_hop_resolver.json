@@ -1,0 +1,11 @@
+{
+  "virtualPath": "",
+  "name": "apache_hop_resolver",
+  "description": "Resolver de proyecto ApacheHop en Google Secret Manager",
+  "variable-resolver": {
+    "Variable-Resolver-GoogleSecretManager": {
+      "locationId": "",
+      "projectId": "apachehop-505720"
+    }
+  }
+}

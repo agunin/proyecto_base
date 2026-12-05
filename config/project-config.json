@@ -4,8 +4,15 @@
   "dataSetsCsvFolder" : "${PROJECT_HOME}/datasets",
   "enforcingExecutionInHome" : true,
   "config" : {
-    "variables" : [ 
-     	
-    ]
+    "variables" : [ {
+      "name" : "version",
+      "value" : "1.0"
+    }, {
+      "name" : "ruta_base_padre",
+      "value" : "/Users/agustinnin/HopProjects/proyecto_base"
+    }, {
+      "name" : "nombre_padre",
+      "value" : "proyecto_base"
+    } ]
   }
 }

@@ -1,12 +1,14 @@
 {
   "virtualPath": "",
-  "loggingParentsOnly": false,
+  "loggingParentsOnly": true,
   "name": "workflowlog_action_detail",
-  "workflowToLog": [],
+  "workflowToLog": [
+    "${PROJECT_HOME}/workflows/maestro_modelo_tickets.hwf"
+  ],
   "intervalInSeconds": "30",
   "executingPeriodically": false,
-  "pipelineFilename": "${PROJECT_HOME}/pipelines/workflow_logging_action_detail.hpl",
+  "pipelineFilename": "${PROJECT_HOME}/../proyecto_base/pipelines/workflow_logging_action_detail.hpl",
   "executingAtEnd": true,
   "enabled": true,
-  "executingAtStart": true
+  "executingAtStart": false
 }

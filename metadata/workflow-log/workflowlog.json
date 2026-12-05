@@ -2,11 +2,13 @@
   "virtualPath": "",
   "loggingParentsOnly": false,
   "name": "workflowlog",
-  "workflowToLog": [],
+  "workflowToLog": [
+    "${PROJECT_HOME}/workflows/ejemplo.hwf"
+  ],
   "intervalInSeconds": "30",
   "executingPeriodically": false,
   "pipelineFilename": "${PROJECT_HOME}/pipelines/workflow_logging.hpl",
   "executingAtEnd": true,
-  "enabled": true,
+  "enabled": false,
   "executingAtStart": true
 }
