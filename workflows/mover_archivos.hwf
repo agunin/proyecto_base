@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <workflow>
-  <name>sincronizacion_archivos_v2</name>
+  <name>mover_archivos</name>
   <name_sync_with_filename>Y</name_sync_with_filename>
   <description/>
   <extended_description/>
   <created_user>-</created_user>
   <modified_user>-</modified_user>
   <created_date>2026/07/15 11:54:14.348</created_date>
-  <modified_date>2026/07/15 11:54:14.348</modified_date>
+  <modified_date>2026/12/05 12:11:27.357</modified_date>
+  <created_hop_version/>
+  <modified_hop_version>2.20.0</modified_hop_version>
   <workflow_version/>
   <parameters>
     <parameter>
@@ -46,7 +48,7 @@
       <description/>
       <type>SPECIAL</type>
       <attributes/>
-      <xloc>128</xloc>
+      <xloc>80</xloc>
       <yloc>128</yloc>
       <parallel>N</parallel>
       <attributes_hac/>
@@ -358,7 +360,7 @@
     </action>
     <action>
       <message/>
-      <always_log_rows>N</always_log_rows>
+      <loglevel>Error</loglevel>
       <name>Abort job</name>
       <description/>
       <type>ABORT</type>
@@ -703,6 +705,8 @@ archivo=${archivo}</logmessage>
 origen   : carpeta origen del archivo
 destino : carpeta destino del archivo
 respaldos: path carpeta respaldos</note>
+      <markdown>N</markdown>
+      <notetype>GENERAL</notetype>
       <fontname>Segoe UI</fontname>
       <fontsize>9</fontsize>
       <fontbold>N</fontbold>
